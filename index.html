@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Defensor Anti-Bullying</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff006e,#8338ec,#3a86ff);
+    background-size:400% 400%;
+    animation:fondo 10s infinite alternate;
+    color:white;
+    text-align:center;
+}
+
+@keyframes fondo{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.intro{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.intro h1{
+    font-size:55px;
+    text-shadow:0 0 20px white;
+}
+
+.intro p{
+    font-size:20px;
+    max-width:600px;
+}
+
+.intro button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:15px;
+    background:#00e5ff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 20px #00e5ff;
+}
+
+.app{
+    display:none;
+    padding-bottom:30px;
+}
+
+#heroDisplay{
+    width:340px;
+    margin:20px auto;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:20px;
+    box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+
+#heroImage{
+    width:220px;
+    height:220px;
+    object-fit:contain;
+    border-radius:20px;
+    background:white;
+    padding:10px;
+    box-shadow:0 0 25px rgba(255,255,255,0.5);
+    margin-bottom:10px;
+}
+
+#heroName{
+    font-size:30px;
+    margin:10px;
+}
+
+#heroDesc{
+    font-size:17px;
+}
+
+.heroes{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin:20px;
+}
+
+.hero{
+    width:180px;
+    padding:15px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+}
+
+.hero:hover{
+    transform:scale(1.08);
+}
+
+.selected{
+    border:3px solid white;
+    box-shadow:0 0 25px white;
+}
+
+.plan button{
+    margin:10px;
+    padding:12px 20px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.free{
+    background:#00c6ff;
+    color:white;
+}
+
+.premium{
+    background:gold;
+    color:black;
+}
+
+.chat{
+    width:90%;
+    max-width:600px;
+    margin:auto;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:15px;
+}
+
+.messages{
+    height:380px;
+    overflow-y:auto;
+    margin-bottom:10px;
+    text-align:left;
+}
+
+.user{
+    background:#2563eb;
+    padding:12px;
+    border-radius:15px;
+    margin:10px;
+    text-align:right;
+}
+
+.bot{
+    background:#111827;
+    padding:12px;
+    border-radius:15px;
+    margin:10px;
+    color:#00e5ff;
+    white-space:pre-line;
+}
+
+input{
+    width:70%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+}
+
+.send{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    background:#00e5ff;
+    color:white;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+
+    <h1>DEFENSOR ANTI-BULLYING</h1>
+
+    <p>
+        Elige un superhéroe y recibe ayuda emocional,
+        consejos y orientación contra el bullying.
+    </p>
+
+    <button onclick="start()">
+        Empezar
+    </button>
+
+</div>
+
+<div class="app" id="app">
+
+    <div id="heroDisplay">
+
+        <img
+        id="heroImage"
+        src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+        >
+
+        <h2 id="heroName">
+            FUERZA PODER
+        </h2>
+
+        <p id="heroDesc">
+            Un héroe poderoso que protege a quienes sufren bullying.
+        </p>
+
+    </div>
+
+    <h2>ELIGE TU SUPERHÉROE</h2>
+
+    <div class="heroes">
+
+        <div class="hero selected"
+        onclick="setHero('fuerza',this)">
+
+            <h2>FUERZA PODER</h2>
+
+            <p>
+                Fuerte y protector
+            </p>
+
+        </div>
+
+        <div class="hero"
+        onclick="setHero('rayo',this)">
+
+            <h2>RAYO VELOZ</h2>
+
+            <p>
+                Rápido y estratégico
+            </p>
+
+        </div>
+
+        <div class="hero"
+        onclick="setHero('mente',this)">
+
+            <h2>MENTE SABIA</h2>
+
+            <p>
+                Inteligente y emocional
+            </p>
+
+        </div>
+
+    </div>
+
+    <h2>MODO</h2>
+
+    <div class="plan">
+
+        <button class="free"
+        onclick="setMode('free')">
+
+            Gratis
+
+        </button>
+
+        <button class="premium"
+        onclick="setMode('premium')">
+
+            Premium
+
+        </button>
+
+    </div>
+
+    <div class="chat">
+
+        <div class="messages"
+        id="messages"></div>
+
+        <input
+        id="input"
+        placeholder="Cuéntame lo que está pasando..."
+        >
+
+        <button class="send"
+        onclick="send()">
+
+            Enviar
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let hero = "fuerza";
+let mode = "free";
+
+function start(){
+
+    document
+    .getElementById("intro")
+    .style.display = "none";
+
+    document
+    .getElementById("app")
+    .style.display = "block";
+}
+
+function setMode(m){
+
+    mode = m;
+
+    addMessage(
+        "Modo seleccionado: " + m,
+        "bot"
+    );
+}
+
+function setHero(h,element){
+
+    hero = h;
+
+    document
+    .querySelectorAll(".hero")
+    .forEach(e=>e.classList.remove("selected"));
+
+    element.classList.add("selected");
+
+    let img =
+    document.getElementById("heroImage");
+
+    let name =
+    document.getElementById("heroName");
+
+    let desc =
+    document.getElementById("heroDesc");
+
+    if(h === "fuerza"){
+
+        img.src =
+        "https://cdn-icons-png.flaticon.com/512/4140/4140048.png";
+
+        name.innerHTML =
+        "FUERZA PODER";
+
+        desc.innerHTML =
+        "Un héroe poderoso que protege a quienes sufren bullying.";
+    }
+
+    if(h === "rayo"){
+
+        img.src =
+        "https://cdn-icons-png.flaticon.com/512/4140/4140051.png";
+
+        name.innerHTML =
+        "RAYO VELOZ";
+
+        desc.innerHTML =
+        "Un velocista estratégico que actúa rápidamente.";
+    }
+
+    if(h === "mente"){
+
+        img.src =
+        "https://cdn-icons-png.flaticon.com/512/4140/4140037.png";
+
+        name.innerHTML =
+        "MENTE SABIA";
+
+        desc.innerHTML =
+        "Especialista en apoyo emocional y decisiones inteligentes.";
+    }
+
+    addMessage(
+        "Superhéroe seleccionado: " +
+        name.innerHTML,
+        "bot"
+    );
+}
+
+function send(){
+
+    let input =
+    document.getElementById("input");
+
+    let text =
+    input.value.trim();
+
+    if(!text) return;
+
+    addMessage(text,"user");
+
+    let respuestas =
+    getResponse();
+
+    respuestas.forEach((msg,i)=>{
+
+        setTimeout(()=>{
+
+            addMessage(msg,"bot");
+
+        },700*(i+1));
+
+    });
+
+    input.value="";
+}
+
+function addMessage(text,type){
+
+    let messages =
+    document.getElementById("messages");
+
+    let div =
+    document.createElement("div");
+
+    div.className = type;
+
+    div.innerText = text;
+
+    messages.appendChild(div);
+
+    messages.scrollTop =
+    messages.scrollHeight;
+}
+
+function random(arr){
+
+    return arr[
+    Math.floor(Math.random()*arr.length)
+    ];
+}
+
+function getResponse(){
+
+    let mensajes = [];
+
+    let intros = [
+
+        "Estoy aquí para escucharte y ayudarte.",
+
+        "Gracias por contarme esto.",
+
+        "No tienes que enfrentar esto solo.",
+
+        "Puedes confiar en mí para hablar.",
+
+        "Voy a ayudarte paso a paso."
+    ];
+
+    let empatia = [
+
+        "Lo que estás viviendo puede ser difícil emocionalmente.",
+
+        "Nadie merece sufrir bullying.",
+
+        "Tus sentimientos son importantes.",
+
+        "Es completamente válido sentirse mal por esto."
+    ];
+
+    let preguntas = [
+
+        "¿Qué fue exactamente lo que ocurrió?",
+
+        "¿Esto sucede seguido o fue una sola vez?",
+
+        "¿Quiénes están involucrados en la situación?",
+
+        "¿Cómo te hizo sentir todo esto?"
+    ];
+
+    let consejos = [
+
+        "Busca apoyo en alguien de confianza como un amigo, familiar o profesor.",
+
+        "No respondas con violencia aunque estés molesto.",
+
+        "Tu seguridad es lo más importante.",
+
+        "Hablar sobre lo que sientes puede ayudarte mucho.",
+
+        "No te aísles, intenta rodearte de personas que te apoyen."
+    ];
+
+    let premium = [
+
+        "1. Mantén la calma.\n2. Busca ayuda.\n3. Habla con un adulto.\n4. Evita responder agresivamente.\n5. Prioriza tu bienestar.",
+
+        "1. Identifica cuándo ocurre.\n2. Evita enfrentarlo solo.\n3. Busca apoyo emocional.\n4. Rodéate de personas seguras.",
+
+        "1. Respira profundo.\n2. Habla con alguien de confianza.\n3. No guardes lo que sientes.\n4. Busca ayuda si continúa."
+    ];
+
+    let cierres = [
+
+        "Estoy aquí para seguir ayudándote.",
+
+        "Puedes contarme más detalles si quieres.",
+
+        "Recuerda que pedir ayuda es una muestra de valentía.",
+
+        "No estás solo en esto."
+    ];
+
+    let estilos = {
+
+        fuerza:[
+            "FUERZA PODER: Mantente fuerte.",
+            "FUERZA PODER: Tú puedes superar esto."
+        ],
+
+        rayo:[
+            "RAYO VELOZ: Actúa con inteligencia.",
+            "RAYO VELOZ: Prioriza tu seguridad."
+        ],
+
+        mente:[
+            "MENTE SABIA: Respira y piensa con calma.",
+            "MENTE SABIA: Tus emociones importan."
+        ]
+    };
+
+    mensajes.push(
+        random(estilos[hero])
+    );
+
+    mensajes.push(
+        random(intros)
+    );
+
+    mensajes.push(
+        random(empatia)
+    );
+
+    mensajes.push(
+        random(preguntas)
+    );
+
+    if(mode === "free"){
+
+        mensajes.push(
+            random(consejos)
+        );
+
+    }else{
+
+        mensajes.push(
+            "PLAN PREMIUM:\n\n" +
+            random(premium)
+        );
+    }
+
+    mensajes.push(
+        random(cierres)
+    );
+
+    return mensajes;
+}
+
+</script>
+
+</body>
+</html>
